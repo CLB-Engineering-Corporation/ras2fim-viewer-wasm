@@ -138,8 +138,10 @@ identity even where the input differs GDAL-side. Linux x86_64's tiler input has
 always differed from Windows' in the last bits of the geotransform (3.4e-18 and
 7.1e-15 here; macOS x86_64 used to supply the identical-input comparison). With
 the `7f1996f` wheels all 34 synthetic Terrio tiles were byte-identical across the
-two platforms, as were GDAL's; the `c14a92e` Linux wheel's `native` job has not
-been run yet (see the upgrade plan).
+two platforms, as were GDAL's. With the `c14a92e` wheels the same holds: a
+Linux x86_64 run of the `native` steps on the CLB Slurm cluster (job 77477,
+GDAL 3.13.3) finds all synthetic Terrio tiles byte-identical to the Windows
+wheel's, with the tiler input again differing only in the geotransform.
 
 The COG writer passes no `COG_OVERVIEW_POLICY` (`pipeline/fim1d/terrio_cog.py`).
 The supplied overview arrays have GDAL's ceil sizes. Terrio 0.9.0's default
