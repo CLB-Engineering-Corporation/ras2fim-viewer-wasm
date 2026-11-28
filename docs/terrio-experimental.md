@@ -116,7 +116,8 @@ bound plus Float32 readback rounding; the exact observed errors are reported.
 ## Final fork package and retained acceptance evidence
 
 Historical: this section records the `9c644f4` package that was the viewer pin
-until 2026-11-21. The current pin is Terrio 0.9.0, `7f1996f`; its identities,
+until 2026-11-21. The current pin is Terrio 0.10.0, `c14a92e` (0.9.0, `7f1996f`,
+before it); its identities,
 sizes and measured differences are in [terrio-assets.md](terrio-assets.md).
 
 The reconciled fork branch `feat/clb-semantic-reconciliation-resume` at

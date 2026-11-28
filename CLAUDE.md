@@ -147,8 +147,9 @@ reviewed wheel since Terrio 0.9.0. See `tests/README.md`.
 - **Safari acceptance is `tests/safari_acceptance/`**, run by
   `.github/workflows/safari-acceptance.yml` on GitHub macOS VMs. Its limits are
   committed before a run; never edit `thresholds.json` after seeing results.
-  It has not been run against Terrio 0.9.0 (skipped by maintainer decision;
-  the workflow is `workflow_dispatch` only until a run is scheduled).
+  It has not been run against Terrio 0.9.0 or 0.10.0 (skipped, then deferred
+  to release with all macOS work; the workflow is `workflow_dispatch` only
+  until a run is scheduled).
 
 ## Before calling a build done
 

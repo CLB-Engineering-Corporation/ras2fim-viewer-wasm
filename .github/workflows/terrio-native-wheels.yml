@@ -23,8 +23,8 @@ name: pinned Terrio native wheels
 # are CRLF, and the same checkout is reproduced here so the Python bytes (and
 # any text the Rust embeds) are identical on every platform. Native bytes are
 # not expected to repeat across machines (Windows links embed a timestamp and
-# paths; the 7f1996f Linux extension built here, 7be5d692..., repeats across
-# runs but differs from the Slurm build's ff1a58ed...), so a rerun here is an
+# paths; the previous runtime's 7f1996f Linux extension built here repeated
+# across runs but differed from its Slurm build), so a rerun here is an
 # observation (`matches_reviewed_entry`), never a replacement.
 
 on:
@@ -45,7 +45,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  TERRIO_COMMIT: 7f1996f972645c7d4b71822702b9fc331ad36df9
+  TERRIO_COMMIT: c14a92edeba65132a2e2fccd52132c666fda9319
 
 jobs:
   wheel:

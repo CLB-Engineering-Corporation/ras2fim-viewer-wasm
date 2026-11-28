@@ -17,9 +17,9 @@ name: Safari acceptance
 # for the engine, not device certification.
 
 on:
-  # Manual only while Terrio 0.9.0 (7f1996f) is the candidate: Safari acceptance
-  # is skipped for this upgrade and recorded as not measured (maintainer
-  # decision, 2026-11-21). Its candidate pins moved with the runtime, and the
+  # Manual only: Safari acceptance was skipped for Terrio 0.9.0 (7f1996f) and is
+  # deferred to release for 0.10.0 (c14a92e), recorded as not measured (maintainer
+  # decision 2026-11-21; maintainer direction for 0.10.0). Its candidate pins moved with the runtime, and the
   # former push trigger (on tests/safari_acceptance/** and this file) would have
   # started macOS sessions on that edit. Restore it when a run is scheduled:
   #   push:
