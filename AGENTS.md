@@ -139,9 +139,11 @@ reviewed wheel since Terrio 0.9.0. See `tests/README.md`.
   the previous runtime's reviewed artifacts. Switching to `--release` (or
   Terrio's own `wheel` profile) is a new artifact identity for every platform,
   with fresh parity evidence.
-- **The COG writer passes `COG_OVERVIEW_POLICY=SOURCE`.** Terrio 0.9.0's
-  default overview policy refuses the ceil-sized supplied overview arrays
-  `terrio_cog.py` hands it. Do not drop the option.
+- **The COG writer passes no `COG_OVERVIEW_POLICY`.** Terrio 0.9.0's default
+  refused the ceil-sized supplied overview arrays `terrio_cog.py` hands it, so
+  the 0.9.0 pin passed `SOURCE`. Since 0.10.0 (`c14a92e`) the default writes
+  them as they are, byte for byte what `SOURCE` wrote on all 72 real-pilot
+  COGs. Re-prove that before moving to a Terrio that changes the policy.
 - **Never re-upload a wheel under an existing name.** A rebuild that does not
   reproduce the locked digest needs a new identity.
 - **Safari acceptance is `tests/safari_acceptance/`**, run by

@@ -141,12 +141,14 @@ the `7f1996f` wheels all 34 synthetic Terrio tiles were byte-identical across th
 two platforms, as were GDAL's; the `c14a92e` Linux wheel's `native` job has not
 been run yet (see the upgrade plan).
 
-The COG writer is called with `COG_OVERVIEW_POLICY=SOURCE`
-(`pipeline/fim1d/terrio_cog.py`). The supplied overview arrays have GDAL's ceil
-sizes, which the default policy of Terrio 0.9.0 (GDAL 3.13's floored halving)
-refuses on all 72 real-pilot COGs. The option is recorded in the writer
-report's `options`, and the report's `source_commit` is read from the Python
-lock rather than written as a literal.
+The COG writer passes no `COG_OVERVIEW_POLICY` (`pipeline/fim1d/terrio_cog.py`).
+The supplied overview arrays have GDAL's ceil sizes. Terrio 0.9.0's default
+policy (GDAL 3.13's floored halving) refused them on all 72 real-pilot COGs, so
+the 0.9.0 pin passed `SOURCE`. Terrio 0.10.0's default writes supplied arrays
+of either size as they are: with and without `SOURCE`, all 72 real-pilot COGs
+(288 levels) and every synthetic publication COG are byte-identical, so pixels,
+masks and metadata are too. The writer report's `source_commit` is read from
+the Python lock rather than written as a literal.
 
 Reported, not gated: on the smooth synthetic gradient, Terrio and GDAL differ
 by one 8-bit level in some bilinear/average-resampled RGB pixels (18,847 and
