@@ -15,7 +15,7 @@ import tempfile
 from pathlib import Path
 
 REPO = "CLB-Engineering-Corporation/ras2fim-viewer-wasm"
-TAG = "viewer-runtime-c14a92e"  # same bytes as before, re-attached to the current runtime draft
+TAG = "viewer-runtime-e1550ce"  # same bytes as before, re-attached to the current runtime draft
 
 
 def fetch(name, entry, tmp):

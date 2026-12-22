@@ -1,24 +1,24 @@
 {
   "schema_version": 2,
-  "source_commit": "c14a92edeba65132a2e2fccd52132c666fda9319",
+  "source_commit": "e1550cef750a7d23a428e4fd9ea6c6bc59d14322",
   "repository": "CLB-Engineering-Corporation/ras2fim-viewer-wasm",
-  "tag": "viewer-runtime-c14a92e",
+  "tag": "viewer-runtime-e1550ce",
   "archive": {
-    "name": "terrio-viewer-runtime-c14a92e.zip",
-    "bytes": 209127309,
-    "sha256": "8132043b5e78113c6dc9b121f6f2dc98d9c1708ee8e2ed0bfae58f67ed8c5962"
+    "name": "terrio-viewer-runtime-e1550ce.zip",
+    "bytes": 311593653,
+    "sha256": "f8cd7a232a5dc853afcf07d384b319b9705e4ba006e13682e0b5a1eca9cd62c6"
   },
-  "wheel_version": "0.10.0+clbc14a92e.1",
+  "wheel_version": "0.15.0+clbe1550ce.1",
   "wheels": {
     "win_amd64": {
-      "name": "terrio-0.10.0+clbc14a92e.1-cp310-abi3-win_amd64.whl",
-      "bytes": 192512852,
-      "sha256": "406aa846ea500e6515eb2473693720157838479a98b1be377a0bea9d3cd261cf"
+      "name": "terrio-0.15.0+clbe1550ce.1-cp310-abi3-win_amd64.whl",
+      "bytes": 294093481,
+      "sha256": "d061bc97a070444b5e42047489a1bcc01ab2b7a8b25c0ec5461753beb03add2e"
     },
     "linux_x86_64": {
-      "name": "terrio-0.10.0+clbc14a92e.1-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
-      "bytes": 403615440,
-      "sha256": "b2ef0b007a82213e32f8a0972270eacb6b249c4413bbfbfea2025d7d83ad53d9"
+      "name": "terrio-0.15.0+clbe1550ce.1-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "bytes": 656732613,
+      "sha256": "c532e036734bceccd22e21f4398a6b89f3814abe585724a9faa4a96a3de52e22"
     }
   }
 }

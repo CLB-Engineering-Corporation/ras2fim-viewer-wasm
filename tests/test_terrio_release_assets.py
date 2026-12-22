@@ -124,10 +124,10 @@ class WheelAcquisitionTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
-        self.wheel = self.root/'src'/'terrio-0.10.0+clbc14a92e.1-cp310-abi3-manylinux_2_17_x86_64.whl'
+        self.wheel = self.root/'src'/'terrio-0.15.0+clbe1550ce.1-cp310-abi3-manylinux_2_17_x86_64.whl'
         self.wheel.parent.mkdir()
         self.wheel.write_bytes(b'reviewed wheel')
-        native = {'schema_version': 2, 'source_commit': r.COMMIT, 'version': '0.10.0',
+        native = {'schema_version': 2, 'source_commit': r.COMMIT, 'version': '0.15.0',
                   'python_sha256': {'__init__.py': '0'*64},
                   'native': {'linux_x86_64': {'sys_platform': 'linux', 'machine': 'x86_64',
                                               'file': '_terrio.abi3.so', 'sha256': '1'*64,
@@ -174,8 +174,8 @@ class CommittedLockTests(unittest.TestCase):
     def test_bundle_view_is_the_reviewed_windows_inventory(self):
         hashes = r.lock(Path(__file__).parents[1]/'pipeline/common/terrio-python.lock.json')
         self.assertEqual(hashes['_terrio.pyd'],
-                         'e9e0199cadad302335b91e4f105d737c2b9f9f5fc9015d406cd79d46673f0dc2')
-        self.assertEqual(len(hashes), 56)  # 55 Python files and the extension
+                         '6a616cecf9135e676121ba7fd30ee673889bb32b922b7e671fa0a437ab82e8f7')
+        self.assertEqual(len(hashes), 62)  # 61 Python files and the extension
 
     def test_every_reviewed_native_has_exactly_one_released_wheel(self):
         import json

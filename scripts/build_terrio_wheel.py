@@ -80,7 +80,7 @@ def build(package: Path, licenses: Path, output: Path, lock: dict,
         f"Metadata-Version: 2.4\nName: terrio\nVersion: {version}\n"
         "Summary: Reviewed CLB Terrio native publication artifact\n"
         "Requires-Python: >=3.10\nRequires-Dist: numpy>=1.21\nRequires-Dist: affine>=2.3\n"
-        "License-Expression: MIT AND MPL-2.0\n"
+        "License-Expression: MIT AND MPL-2.0 AND Apache-2.0\n"
         "License-File: LICENSE\nLicense-File: NOTICE\n"
         "License-File: LICENSE-THIRD-PARTY.md\n\n"
         f"Source commit: {lock['source_commit']}\n"
