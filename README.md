@@ -126,6 +126,6 @@ pyramid; State Plane warping and area-matched calculations stay with GDAL.
 `python -m pipeline.fim1d.depth_pmtiles ... --backend gdal` select the explicit
 reference publication paths. Terrio publication requires the reviewed native
 artifact; a same-version PyPI installation is insufficient. The pinned runtime
-is Terrio 0.10.0 (`c14a92e`), with native wheels for Windows AMD64 and Linux
+is Terrio 0.15.0 (`e1550ce`), with native wheels for Windows AMD64 and Linux
 x86_64 only; elsewhere use the GDAL paths. See the asset guide.
 No production deployment is implied by this feature branch.
