@@ -145,7 +145,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/pmtiles" && cd "$RUNNER_TEMP/pmtiles"
           curl -fsSLO "https://github.com/protomaps/go-pmtiles/releases/download/v1.31.2/${{ matrix.pmtiles }}"
           echo "${{ matrix.pmtiles_sha256 }}  ${{ matrix.pmtiles }}" | shasum -a 256 -c
-          case "${{ matrix.pmtiles }}" in *.zip) unzip -q "${{ matrix.pmtiles }}" ;; *) tar xzf "${{ matrix.pmtiles }}" ;; esac
+          # windows-latest's Git Bash no longer ships unzip; extract with the env's Python.
+          case "${{ matrix.pmtiles }}" in *.zip) python -m zipfile -e "${{ matrix.pmtiles }}" . ;; *) tar xzf "${{ matrix.pmtiles }}" ;; esac
           cli=$(ls "$RUNNER_TEMP/pmtiles" | grep -E '^pmtiles(\.exe)?$')
           echo "PMTILES_CLI=$RUNNER_TEMP/pmtiles/$cli" >> "$GITHUB_ENV"
           echo "$RUNNER_TEMP/pmtiles" >> "$GITHUB_PATH"
