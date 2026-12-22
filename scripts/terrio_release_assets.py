@@ -14,18 +14,18 @@ import zipfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pipeline.common.terrio_runtime import load_lock, platform_key, platform_view  # noqa: E402
 
-COMMIT = '7f1996f972645c7d4b71822702b9fc331ad36df9'
+COMMIT = 'e1550cef750a7d23a428e4fd9ea6c6bc59d14322'
 REPO = 'CLB-Engineering-Corporation/ras2fim-viewer-wasm'
-TAG = 'viewer-runtime-7f1996f'
-ASSET = 'terrio-viewer-runtime-7f1996f.zip'
+TAG = 'viewer-runtime-e1550ce'
+ASSET = 'terrio-viewer-runtime-e1550ce.zip'
 RELEASE_LOCK = Path(__file__).resolve().parents[1]/'pipeline/common/terrio-release.lock.json'
 # The runtime bundle carries the reviewed Windows extension; its inner Python
 # inventory is the win_amd64 view of the multi-platform lock.
 BUNDLE_PLATFORM = 'win_amd64'
 LICENSES = ('LICENSE', 'NOTICE', 'LICENSE-THIRD-PARTY.md')
-# 171,731,968 byte native extension (7f1996f, dev profile) plus ~15 MB WASM:
-# bounded headroom.
-MAX_TOTAL, MAX_FILE, MAX_ENTRIES = 256*1024*1024, 192*1024*1024, 1024
+# 292,048,896 byte native extension (e1550ce, dev profile; 190,723,072 at
+# c14a92e) plus ~16.4 MB WASM: bounded headroom.
+MAX_TOTAL, MAX_FILE, MAX_ENTRIES = 384*1024*1024, 320*1024*1024, 1024
 
 
 def digest(path):

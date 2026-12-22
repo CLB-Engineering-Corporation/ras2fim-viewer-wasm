@@ -1,6 +1,9 @@
 # Terrio upgrade plan — upstream-based CLB fork, then a new viewer runtime
 
-Recorded 2026-11-15. Status: **approved, in progress** (viewer PR in review, 2026-11-21). Progress is tracked in
+Recorded 2026-11-15. Status: **approved, in progress**: Terrio 0.9.0 (`7f1996f`) landed and published
+2026-11-22; Terrio 0.10.0 (`c14a92e`) was built on viewer branch `feat/terrio-fork-c14a92e` but
+never uploaded (2026-11-28); Terrio 0.15.0 (`e1550ce`) follows it on branch
+`chore/terrio-0.15-sync`, assets built but not uploaded (2026-12-21). Progress is tracked in
 the [status table](#status) at the bottom; each phase's evidence lives in the
 scratch workspace named under [Working locations](#working-locations) until it
 is promoted into a commit.
@@ -38,8 +41,25 @@ commit is a separate, later upgrade.
 **Re-frozen 2026-11-20** (maintainer approval) at upstream `main`
 `80c9e7ad3a0ce95e351f6e3988e62b680ba07da3`, still 0.9.0, 122 commits past
 `a7473c2`. Moving it before qualification started cost one small merge into
-the reconciliation branch; moving it later would have repeated phase 4. This
-is now the freeze.
+the reconciliation branch; moving it later would have repeated phase 4. That
+freeze produced the 0.9.0 runtime (`7f1996f`).
+
+**Second upgrade, 2026-11-27.** The fork then synced with upstream again
+outside this plan: fork PR #47 merged upstream `main`
+`ef45a4c` (after release 0.10.0) into fork `main`, and #48 (pure-Rust
+Zstandard restored) and #49 (TauDEM) landed beside it. The viewer moves to fork
+`main` `c14a92edeba65132a2e2fccd52132c666fda9319`, Terrio 0.10.0, package
+`0.10.0+clbc14a92e.1`, with the same phase 5-8 procedure. This plan did not
+re-run phase 4 (Terrio's own Rust/Python suites) for that source.
+
+**Third upgrade, 2026-12-21.** Fork PR #87 merged upstream release 0.15.0 into
+fork `main` (#86 and #88 beside it). The viewer moves to fork `main`
+`e1550cef750a7d23a428e4fd9ea6c6bc59d14322`, Terrio 0.15.0, package
+`0.15.0+clbe1550ce.1`, on branch `chore/terrio-0.15-sync` built on top of the
+unpushed `c14a92e` commits, again with the phase 5-8 procedure and without
+re-running phase 4 here (the fork's sync PR carried its own conformance runs).
+Upstream 0.15 validates writer options and has no PMTiles
+`OVERVIEW_RESAMPLING`; the fork keeps it, so `depth_pmtiles.py` is unchanged.
 
 ## What is and is not expected
 
@@ -120,6 +140,11 @@ Particular attention:
 implementation and its regression evidence.
 
 ### 3. Build the upstream-based reconciliation branch
+
+*As done:* the fork was reconciled by **merging** upstream into fork `main`
+(`4ac8d3d4` for `a7473c2`, `fff7bb70` for `80c9e7a`), landed by fork PR #45
+(merged 2026-11-22), and later by the #47 sync with `ef45a4c`, not by replaying
+feature groups onto a fresh upstream branch as planned below.
 
 Start from upstream `a7473c2`. Replay coherent CLB feature groups, dropping
 duplicates and superseded implementations. Resolve in bounded batches:
@@ -216,7 +241,9 @@ the viewer review against that identity. Reconcile stale documentation.
   available by option. Upstream's policy sizes overviews by floored halving and refuses the viewer's ceil-sized
   supplied arrays (894x1820 for 1788x3639) on all 72 real-pilot COGs, so **the viewer passes
   `COG_OVERVIEW_POLICY=SOURCE` explicitly**, as must any consumer that supplies overview arrays or uses
-  area-matched overviews.
+  area-matched overviews. *Superseded for 0.10.0 (2026-11-27):* `c14a92e` writes supplied arrays of ceil sizes
+  under its default policy, byte-identically to `SOURCE` on all 72 real-pilot COGs and every synthetic
+  publication COG, so the 0.10.0 viewer passes no policy.
 - **Zstandard notice:** the fork's `chore/zstd-bsd-notice` is applied (`fc1b6406`).
 - **Pages redeploy:** after the viewer PR merges, both GitHub Pages sites (2D viewer, 1D dashboard) are rebuilt
   from `main` on the new pins, deep-validated, and redeployed. The 1D dashboard's content is unchanged.
@@ -229,8 +256,10 @@ the viewer review against that identity. Reconcile stale documentation.
   to fork `main` (fast-forward, no force push), so the lock's `source_commit` resolves on GitHub.
 - **Build profile:** dev profile for this upgrade; an optimized build is a later, separate candidate.
 - **Safari acceptance:** skipped for this upgrade and recorded as not measured. `thresholds.json` is untouched.
+  For 0.10.0, macOS work (wheels, `native` legs, Safari) is deferred to release (maintainer direction).
 - **Landing:** viewer feature branch and PR, with the WASM runtime and the two wheels as a draft GitHub release
-  under new names for the maintainer to publish.
+  under new names for the maintainer to publish. (Done for 0.9.0: PR #8 and `viewer-runtime-7f1996f`, both
+  2026-11-22. For 0.10.0 nothing is pushed or uploaded yet; see the status table.)
 
 ## Points that need the maintainer, not an agent
 
@@ -257,8 +286,10 @@ become afterwards.
 | 3b. Re-freeze merge | done 2026-11-21 (local only) | `evidence\phase3\resolution-80c9e7a.md`. Branch `reconcile/upstream-80c9e7a`, tip `d0df8adb`: merge `fff7bb70` of `80c9e7ad`, then licence regeneration. O1–O12 all hold; Arrow 59 kept (fast-hdf 0.5.0 pins `=59.0.0`). Windows: fmt, check, clippy, wasm32 check clean; `cargo test --workspace` 4457 passed, 0 failed; viewer-critical pytest 271 passed, 0 failed. |
 | 4. Terrio qualification | done 2026-11-21 | Linux x86_64 on Slurm (`evidence\phase4\linux\summary.md`, job 72583): Rust 4605 pass, pytest 10043 pass, licence byte-identical, audit clean. Two real failures fixed in local commit `2564e1be` (a test assuming upstream's overview policy; a stale `--test` name in `ci.yml`); two Slurm-only memory-limit failures. Real pilot (`evidence\phase4\artifacts-trial\`): 72 of 72 depth PMTiles byte-identical to the old Terrio, 0 of 916 tiles differ from GDAL with default warp settings; new WASM reads all 9 NetCDF files identically. Trial Windows dev wheel (`summary.md` there): COGs within the LERC bound and now decode equal to GDAL's; viewer tests pass apart from 5 that assert the old pin; no measurable speed change, ~17 MB more peak memory. Overview-default switch to upstream's policy, tip `7f1996f9` (`evidence\phase4\overview-switch\`): Windows fmt, clippy, wasm32 check, `cargo test --workspace` pass; Linux job 72765 passes apart from the two Slurm memory-limit tests. |
 | 4. (earlier attempt) | superseded | `evidence\phase4\trial\`. The first full Windows `cargo test` was cut off with `link.exe` failures and no linker message, when the session hit its usage limit. Needs a clean rerun. 2026-11-20 check: viewer `main` and fork `main` unchanged; upstream `main` moved 122 commits to `80c9e7ad` (still 0.9.0, no new release). A trial merge into `45be4c08` conflicts in 10 files, about one hunk each. |
-| 5. Artifacts | done 2026-11-21 | `evidence\phase5\`. From `7f1996f9`: web runtime (WASM 15,056,333 bytes, `1619b0d8`; nine locked files incl. one snippet), archive `terrio-viewer-runtime-7f1996f.zip` (189,596,505 bytes, `c0dcfdf5`), wheels `0.9.0+clb7f1996f.1` for `win_amd64` (173,508,688 bytes, `a27f0013`) and `linux_x86_64` (368,942,948 bytes, `9ee1b1a0`; Slurm job 72870, manylinux2014 image by digest). Dev profile; both wheels carry the same 55 CRLF Python files. Windows AMD64 and Linux x86_64 only (maintainer decision). Draft release `viewer-runtime-7f1996f` (not published), with the three Safari inputs re-attached. |
-| 6. Viewer integration | done 2026-11-21 | Branch `terrio/pin-0.9.0-clb7f1996f` (PR to `main`). Locks, pin, scripts, workflows (native matrices to Windows + Linux x86_64), tests, docs; `COG_OVERVIEW_POLICY=SOURCE`; provenance read from the lock; snippet import check in `fim2d.validate`; `native-identity` accepts byte-identical Terrio output where Linux's geotransform differs in its last bits. Fresh acquisition from the draft works. |
-| 7. Viewer acceptance | iteration gate passed 2026-11-21 | Windows: Node 68/68 and CI set 85/85; unittest 140/140; 2D real 80 checks, CI fixture 42; native guard, suite, synthetic publication (5/5 exact, LERC within 0.01) and default dispatch (18,847 / 41,959 px vs GDAL); 72/72 real-pilot profiles equal (916 tiles, max diff 0) and byte-identical to the old Terrio; 1D deep 1102 checks, 1 expected warning. Linux x86_64 (Slurm job 72902): pipeline, assets, native and identity equivalents pass. Not done: macOS, Linux arm64, foreground-browser wet/dry/wet rendering. |
-| 8. Performance and Safari | not measured | Safari acceptance skipped for this upgrade (maintainer decision); candidate pins moved, workflow manual-only, `thresholds.json` unchanged. Browser timing and memory not measured. Native real-pilot timing under concurrent load only (Terrio 931.5 s, GDAL 426.4 s for 72 profiles): not a comparison. |
-| 9. Integration | in review | Viewer PR open; its locks name a commit on fork PR #45's branch, so the fork PR merges first or together. After merge: rebuild, deep-validate and redeploy both Pages sites from `main`. |
+| 5. Artifacts (0.9.0) | done 2026-11-21 | `evidence\phase5\`. From `7f1996f9`: web runtime (WASM 15,056,333 bytes, `1619b0d8`; nine locked files incl. one snippet), archive `terrio-viewer-runtime-7f1996f.zip` (189,596,505 bytes, `c0dcfdf5`), wheels `0.9.0+clb7f1996f.1` for `win_amd64` (173,508,688 bytes, `a27f0013`) and `linux_x86_64` (368,942,948 bytes, `9ee1b1a0`; Slurm job 72870, manylinux2014 image by digest). Dev profile; both wheels carry the same 55 CRLF Python files. Windows AMD64 and Linux x86_64 only (maintainer decision). Release `viewer-runtime-7f1996f`, with the three Safari inputs re-attached, **published 2026-11-22**. |
+| 6. Viewer integration (0.9.0) | done 2026-11-22 | PR #8 (`terrio/pin-0.9.0-clb7f1996f`), merged 2026-11-22 as `fd9cc33`. Locks, pin, scripts, workflows (native matrices to Windows + Linux x86_64), tests, docs; `COG_OVERVIEW_POLICY=SOURCE`; provenance read from the lock; snippet import check in `fim2d.validate`; `native-identity` accepts byte-identical Terrio output where Linux's geotransform differs in its last bits. |
+| 7. Viewer acceptance (0.9.0) | iteration gate passed 2026-11-21 | Windows: Node 68/68 and CI set 85/85; unittest 140/140; 2D real 80 checks, CI fixture 42; native guard, suite, synthetic publication (5/5 exact, LERC within 0.01) and default dispatch (18,847 / 41,959 px vs GDAL); 72/72 real-pilot profiles equal (916 tiles, max diff 0) and byte-identical to the old Terrio; 1D deep 1102 checks, 1 expected warning. Linux x86_64 (Slurm job 72902): pipeline, assets, native and identity equivalents pass. Not done: macOS, Linux arm64, foreground-browser wet/dry/wet rendering. |
+| 5-7. Artifacts, integration, acceptance (0.10.0) | done 2026-11-28, not pushed or uploaded | `evidence\viewer-c14a92e\report.md`. Fork `main` `c14a92ed`, package `0.10.0+clbc14a92e.1`. WASM 15,571,163 bytes (`f98d9b85`); archive `terrio-viewer-runtime-c14a92e.zip` 209,127,309 bytes (`8132043b`); wheels `win_amd64` 192,512,852 bytes (`406aa846`, workstation) and `linux_x86_64` 403,615,440 bytes (`b2ef0b00`, Slurm job 77475). Dev profile, same 55 CRLF Python files (5 changed). Branch `feat/terrio-fork-c14a92e`: all pin touchpoints, then `COG_OVERVIEW_POLICY=SOURCE` dropped after the default policy wrote byte-identical COGs on all 72 real-pilot profiles and every synthetic one. Against phase 1: Node 68/68, 85/85, 4/4; unittest 140/140 plain and native; conventions 141; 2D 80 / 77 (h5wasm) / 42; decoder differential equal on 6+3 accepted inputs, 4 rejections, 0 live handles; synthetic publication and real-pilot gate (72/72, 916 tiles, max diff 0) pass, every native output byte-identical to 7f1996f's and all 72 real archives byte-identical to the 9c644f4 corpus; 1D deep 1102 checks, 1 expected warning. Linux x86_64 `native` steps on Slurm (job 77477) pass, Terrio tiles byte-identical to Windows. Linux arm64 deferred (no arm64 node); macOS deferred to release. |
+| 5-7. Artifacts, integration, acceptance (0.15.0) | done 2026-12-21, not pushed or uploaded | Evidence `D:\downstream-port\viewer-e1550ce-evidence\` (workstation-local). Fork `main` `e1550cef`, package `0.15.0+clbe1550ce.1`. WASM 16,411,898 bytes (`14aefbb3`), two snippets; archive `terrio-viewer-runtime-e1550ce.zip` 311,593,653 bytes (`f8cd7a23`); wheels `win_amd64` 294,093,481 bytes (`d061bc97`, workstation) and `linux_x86_64` 656,732,613 bytes (`c532e036`, Slurm job 123081). 61 CRLF Python files (6 added). Node 85/85; unittest 140/140 plain and native; conventions 141; 2D CI fixture 43, real 81 (one more import check: the second snippet); decoder differential equal on 6+3 accepted inputs, 4 rejections; old-vs-new WASM `openMultidim` on the same 9 files: array paths, attributes, shapes, dims, values and per-flow slices equal. Native, decoded against the `c14a92e` wheel: every synthetic publication COG and supplied-overview TIFF byte-identical; every PMTiles archive decoded-pixel identical (100 tiles, 0 of 6,422,530 pixels differ) though not byte-identical (PNG encoding changed); real pilot 72/72 profiles, 916 tiles, 0 of 60,030,976 pixels differ from `c14a92e`'s Terrio archives (0 byte-identical; 8.2% smaller in total), and the Terrio-vs-GDAL gate passes (max diff 0). |
+| 8. Performance and Safari | partly measured | Safari acceptance skipped for 0.9.0 and deferred to release for 0.10.0; candidate pins moved, workflow manual-only, `thresholds.json` unchanged. 0.10.0 vs 9c644f4, deterministic: WASM +1,194,374 bytes raw (+8.3%), brotli 3,901,435 to 4,407,353; worker WASM capacity on the 2.35 MB stream +12.1 MB for `terrio-slices` (98.2 to 110.4 MB) and +112.3 MB for full-stack Terrio; native peak working set +36.8 MB on both synthetic scripts. Timings (native, decoder, real-pilot) were taken while another user's HEC-RAS runs held the workstation at 100% CPU and are not a comparison. Browser render, slider and stream-switch timing not measured. |
+| 9. Integration | 0.9.0 done; 0.10.0 superseded by 0.15.0; 0.15.0 waiting on the maintainer | 0.9.0: fork PR #45 merged 2026-11-22, viewer PR #8 merged and its release published the same day; GitHub Pages redeployed from `fd9cc33` ("Deploy Terrio 0.9.0 viewers"). 0.10.0: the branch is local and was never pushed or uploaded. 0.15.0: branch `chore/terrio-0.15-sync` (which carries the 0.10.0 commits) must not merge before the `viewer-runtime-e1550ce` assets are uploaded under exactly the locked names; then rebuild, deep-validate and redeploy both Pages sites. |

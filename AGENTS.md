@@ -139,16 +139,27 @@ reviewed wheel since Terrio 0.9.0. See `tests/README.md`.
   the previous runtime's reviewed artifacts. Switching to `--release` (or
   Terrio's own `wheel` profile) is a new artifact identity for every platform,
   with fresh parity evidence.
-- **The COG writer passes `COG_OVERVIEW_POLICY=SOURCE`.** Terrio 0.9.0's
-  default overview policy refuses the ceil-sized supplied overview arrays
-  `terrio_cog.py` hands it. Do not drop the option.
+- **The COG writer passes no `COG_OVERVIEW_POLICY`.** Terrio 0.9.0's default
+  refused the ceil-sized supplied overview arrays `terrio_cog.py` hands it, so
+  the 0.9.0 pin passed `SOURCE`. Since 0.10.0 (`c14a92e`) the default writes
+  them as they are, byte for byte what `SOURCE` wrote on all 72 real-pilot
+  COGs; 0.15.0 (`e1550ce`) writes every synthetic publication COG
+  byte-identically to 0.10.0. Re-prove that before moving to a Terrio that
+  changes the policy.
+- **`OVERVIEW_RESAMPLING` on the PMTiles writer is a CLB fork option.**
+  `depth_pmtiles.py` passes `RESAMPLING=BILINEAR` with
+  `OVERVIEW_RESAMPLING=AVERAGE`; the fork (`TileWriteOptions::set`) accepts
+  it and it changes the overview zooms. Upstream Terrio has no such option and
+  rejects unknown tile options, so a pin that drops the fork's tile writer
+  needs a replacement proven against the 72-profile real pilot.
 - **Never re-upload a wheel under an existing name.** A rebuild that does not
   reproduce the locked digest needs a new identity.
 - **Safari acceptance is `tests/safari_acceptance/`**, run by
   `.github/workflows/safari-acceptance.yml` on GitHub macOS VMs. Its limits are
   committed before a run; never edit `thresholds.json` after seeing results.
-  It has not been run against Terrio 0.9.0 (skipped by maintainer decision;
-  the workflow is `workflow_dispatch` only until a run is scheduled).
+  It has not been run against Terrio 0.9.0, 0.10.0 or 0.15.0 (skipped, then
+  deferred to release with all macOS work; the workflow is `workflow_dispatch`
+  only until a run is scheduled).
 
 ## Before calling a build done
 

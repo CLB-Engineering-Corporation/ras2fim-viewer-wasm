@@ -20,10 +20,10 @@ def write_existing_overviews(source: Path, destination: Path, creation: list[str
     # Supplied arrays are authoritative; no writer resampler is selected.
     for key in ("OVERVIEWS", "OVERVIEW_RESAMPLING", "NUM_THREADS", "MAX_Z_ERROR_OVERVIEW"):
         options.pop(key, None)
-    # The supplied levels have GDAL's GTiff overview sizes, ceil(n / f). Terrio writes those
-    # only under its SOURCE overview policy; its default (GDAL_3_13) halves and floors each
-    # level and refuses them. Recorded in the returned options, so the report states it.
-    options["COG_OVERVIEW_POLICY"] = "SOURCE"
+    # The supplied levels have GDAL's GTiff overview sizes, ceil(n / f). Since Terrio 0.10.0
+    # (c14a92e) the default overview policy writes supplied arrays of those sizes as they are,
+    # byte for byte what COG_OVERVIEW_POLICY=SOURCE wrote (all 72 real-pilot COGs), so no
+    # policy is passed.
     terrio.open_raster(str(source), lazy=True).write(
         str(destination),
         driver="COG",
