@@ -18,7 +18,7 @@ name: Safari acceptance
 
 on:
   # Manual only: Safari acceptance was skipped for Terrio 0.9.0 (7f1996f) and is
-  # deferred to release for 0.10.0 (c14a92e) and 0.15.0 (e1550ce), recorded as not measured (maintainer
+  # deferred to release for 0.10.0 (c14a92e) and 0.15.0 (e1550ce, 2e4bfa3), recorded as not measured (maintainer
   # decision 2026-11-21; maintainer direction for 0.10.0 and 0.15.0). Its candidate pins moved with the runtime, and the
   # former push trigger (on tests/safari_acceptance/** and this file) would have
   # started macOS sessions on that edit. Restore it when a run is scheduled:
