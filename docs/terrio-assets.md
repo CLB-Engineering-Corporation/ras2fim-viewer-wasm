@@ -2,11 +2,11 @@
 
 The default site uses `terrio-slices`, selected through the catalog. It requires
 the complete ten-asset package in `pipeline/common/terrio-assets.lock.json`:
-Terrio 0.15.0, source `e1550cef750a7d23a428e4fd9ea6c6bc59d14322` (CLB fork
-`main`: fork PR #87, the sync with upstream release 0.15.0, then #86 and #88),
-WASM SHA256
-`14aefbb3ccaeb5a5d58a767184263a51202ef61095c3a966a63df5e9985fccc7`
-(16,411,898 bytes). Both declarations, package metadata, three license/notice
+Terrio 0.15.0, source `2e4bfa30f760b11e8a0f8d0cf6d13a4b442c429c` (CLB fork
+`main`: fork PR #89, the sync with upstream `main` `24ced228`, on top of
+`e1550ce`), WASM SHA256
+`adac5411965339a0d7b0f9700009e5ef7b3bdb38c7c8b7b7c77cac3d9a9b1c5f`
+(16,490,294 bytes). Both declarations, package metadata, three license/notice
 files and the two wasm-bindgen snippets are locked. Snippets must be included and
 inventoried when generated: this build has
 `snippets/terrio-js-e975812e0bbfe513/inline0.js` and `inline1.js`, imported by `terrio.js`, and
@@ -14,11 +14,11 @@ inventoried when generated: this build has
 imports.
 
 Acquire the candidate from the authenticated CLB draft as described in
-[terrio-release-artifacts.md](terrio-release-artifacts.md). **The `e1550ce`
-assets are not yet uploaded**: until the maintainer publishes them under the
-names the release lock records, a GitHub download 404s, and the only way to
-acquire them is offline from the reviewed files (`--archive`, `--wheel`), which
-applies the same digest and inventory checks. The archive digest is
+[terrio-release-artifacts.md](terrio-release-artifacts.md). **The `2e4bfa3`
+assets are on an unpublished draft release** under the names the release lock
+records; authenticated same-repository access can download them, and offline
+acquisition from the reviewed files (`--archive`, `--wheel`) applies the same
+digest and inventory checks. The archive digest is
 committed separately in `pipeline/common/terrio-release.lock.json`. A fresh CI
 runner downloads/verifies it, imports the cache and builds/validates a default
 site; default asset validation is required by all-green. Draft visibility uses
@@ -29,7 +29,7 @@ safari-acceptance.yml; every other job is read-only, and fork PRs get GitHub's
 read-only cap.
 
 ```sh
-python scripts/terrio_release_assets.py acquire --sha256 f8cd7a232a5dc853afcf07d384b319b9705e4ba006e13682e0b5a1eca9cd62c6 --destination .terrio-validation/runtime
+python scripts/terrio_release_assets.py acquire --sha256 2c7777e3852cab91ad02917106788d75a3456da36bba68ab06f1e85f30b7712c --destination .terrio-validation/runtime
 python -m pipeline.fim2d.site <nc-directory> --out <site-directory>
 python -m pipeline.fim2d.validate <site-directory> --deep
 ```
@@ -55,16 +55,16 @@ bounded flow decoding; this is not scientific HTTP range access.
 
 `pipeline.fim1d.depth_pmtiles` and `pipeline.fim1d.cogs` default to Terrio and
 need the reviewed native runtime for the interpreter's platform. One wheel per
-platform, both version `0.15.0+clbe1550ce.1`, both from Terrio source
-`e1550cef750a7d23a428e4fd9ea6c6bc59d14322`, neither on PyPI. Since 0.9.0 the
+platform, both version `0.15.0+clb2e4bfa3.1`, both from Terrio source
+`2e4bfa30f760b11e8a0f8d0cf6d13a4b442c429c`, neither on PyPI. Since 0.9.0 the
 reviewed platforms are **Windows AMD64 and Linux x86_64 only** (maintainer
 decision, 2026-11-21); Linux arm64 and macOS, which had wheels for the previous
 runtime, have none and fail closed like any unreviewed platform:
 
 | Lock key | Wheel | SHA256 |
 |---|---|---|
-| `win_amd64` | `terrio-0.15.0+clbe1550ce.1-cp310-abi3-win_amd64.whl` | `d061bc97a070444b5e42047489a1bcc01ab2b7a8b25c0ec5461753beb03add2e` |
-| `linux_x86_64` | `terrio-0.15.0+clbe1550ce.1-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | `c532e036734bceccd22e21f4398a6b89f3814abe585724a9faa4a96a3de52e22` |
+| `win_amd64` | `terrio-0.15.0+clb2e4bfa3.1-cp310-abi3-win_amd64.whl` | `88a2cbab2a6a23e8636bc2f15fa546a1c02f24bfade372e1abf3e2c69bea0e40` |
+| `linux_x86_64` | `terrio-0.15.0+clb2e4bfa3.1-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | `243ba3368aea36cdd4680bf2983abfdd1ad3cc6e958980fda99b4745631885c1` |
 
 ```sh
 python scripts/terrio_release_assets.py wheel --destination <new-dir>   # this interpreter's platform
@@ -80,7 +80,7 @@ platforms have no reviewed artifact: use the explicit GDAL controls there.
 `pipeline/common/terrio-python.lock.json` (schema 2) holds one Python inventory
 and one native extension per platform (`_terrio.pyd` on Windows,
 `_terrio.abi3.so` on Linux). The 61 Python files are byte-identical on both
-platforms -- they are the `e1550ce` blobs as a `core.autocrlf=true` checkout
+platforms -- they are the `2e4bfa3` blobs as a `core.autocrlf=true` checkout
 writes them (CRLF), which is what both artifacts were built from.
 `require_terrio()` selects the entry for `sys.platform`/`platform.machine()`,
 checks every locked Python file and the actual loaded extension, refuses a
@@ -97,20 +97,20 @@ Both are Cargo dev-profile builds (`debug = 0`, openjp2 optimized), like for
 like with the previous runtime's, not Terrio's upstream release or `wheel`
 profile: `maturin 1.15.0 build --profile dev --locked`, rustc 1.99.1, PyO3
 abi3-py310, no optional features, from a `core.autocrlf=true` checkout of
-`e1550ce`. Windows: built on a CLB workstation. Linux x86_64: built on the CLB
+`2e4bfa3`. Windows: built on a CLB workstation. Linux x86_64: built on the CLB
 Slurm cluster under Apptainer in
 `quay.io/pypa/manylinux2014_x86_64@sha256:dc58399aca4cfb0de257f92e2de71b4f8421e60cce8542fcd5e28df0c0760942`
 -- the image `.github/workflows/terrio-native-wheels.yml` (PyO3/maturin-action,
 `manylinux: auto`) used for the 9c644f4 Linux wheel -- at that job's workspace
-path (Slurm job 123081; the c14a92e wheel was job 77475, the 7f1996f wheel job 72870). `scripts/build_terrio_wheel.py from-maturin` then
+path (Slurm job 125435; the e1550ce wheel was job 123081, the c14a92e wheel job 77475, the 7f1996f wheel job 72870). `scripts/build_terrio_wheel.py from-maturin` then
 repackaged each result only after checking that its Python files are the locked
 bytes, that it has exactly one native extension and nothing vendored, and that
 its licenses match the reviewed web-lock bytes. Both wheels have the same
 layout, METADATA, licenses and RECORD scheme; METADATA declares
 `MIT AND MPL-2.0 AND Apache-2.0`, Terrio's own expression (until `c14a92e` the
 packager wrote `MIT AND MPL-2.0`). Unoptimized dev-profile extensions
-are large (292.0 MB on Windows, where symbols live in a `.pdb`; 654.7 MB on
-Linux, where they stay in the binary; 190.7 MB and 401.8 MB at `c14a92e`).
+are large (293.9 MB on Windows, where symbols live in a `.pdb`; 658.3 MB on
+Linux, where they stay in the binary; 292.0 MB and 654.7 MB at `e1550ce`).
 
 Both wheels were repackaged on the Windows workstation. `from-maturin` output
 depends on the host that runs it in one header field only: Python's `zipfile`
@@ -147,7 +147,36 @@ wheel's, with the tiler input again differing only in the geotransform. With
 the `e1550ce` wheels it holds again (Slurm job 123175, GDAL 3.13.3: both
 profiles "Terrio output byte-identical to the reviewed Windows wheel (tiler
 input differs: geotransform)"; the whole Linux `pipeline`, `assets` and
-`native` step set passes).
+`native` step set passes), and with the `2e4bfa3` wheels (Slurm job 125472,
+GDAL 3.13.3: both profiles byte-identical to the Windows wheel's Terrio output,
+tiler input differing in the geotransform; the same step set passes).
+
+### Moving from `e1550ce` to `2e4bfa3`: decoded parity
+
+Measured on Windows with GDAL 3.13.3, `e1550ce` wheel and WASM against
+`2e4bfa3`'s on the same inputs, comparing decoded values (PMTiles tiles
+decoded to RGBA; GeoTIFF bands and every overview read through GDAL):
+
+- Real pilot: all 72 profiles, 916 tiles, 0 of 60,030,976 pixels differ, and
+  all 72 Terrio archives are byte-identical to `e1550ce`'s. The
+  Terrio-vs-GDAL gate (`tests/terrio-real-publication.py all`) passes with
+  max channel delta 0.
+- Synthetic publication (`tests/terrio-publication.py`): every output,
+  COGs, supplied-overview TIFFs and PMTiles, is byte-identical.
+- Synthetic default dispatch (`tests/terrio-synthetic-default.py`): COGs and
+  supplied overviews byte-identical; the two PMTiles archives differ by one
+  8-bit level in 18,847 and 41,959 RGB pixels (alpha, coverage, zooms and
+  bounds equal). These are exactly the pixels in which `e1550ce` differed
+  from GDAL: upstream #2150 made GDAL 3.13's resampling Terrio's default, and
+  the `2e4bfa3` tiles now equal GDAL 3.13.3's exactly (0 differing pixels).
+  With `TERRIO_GDAL_COMPAT=3.12` all 43 synthetic outputs are byte-identical
+  to `e1550ce`'s. The viewer does not set the variable.
+- Browser decoder: `openMultidim` on the six accepted fixtures and the three
+  real NetCDF files gives the same array paths, attributes and their order,
+  shapes, dimensions, values and per-flow slices as `e1550ce`'s WASM.
+
+`OVERVIEW_RESAMPLING=AVERAGE` is still accepted at `2e4bfa3` and still changes
+the overview zooms; an unknown tile option is still refused.
 
 ### Moving from `c14a92e` to `e1550ce`: decoded parity
 
@@ -190,7 +219,10 @@ by one 8-bit level in some bilinear/average-resampled RGB pixels (18,847 and
 Windows and Linux x86_64 and unchanged with the `c14a92e` Windows wheel, whose
 synthetic tiles and COGs are byte-identical to `7f1996f`'s, and with the
 `e1550ce` wheels on both platforms, whose tiles decode identically to
-`c14a92e`'s; alpha, coverage, zooms and bounds exact). The
+`c14a92e`'s; alpha, coverage, zooms and bounds exact). With the `2e4bfa3`
+wheel (Windows) the difference is gone: Terrio's default resampling follows
+GDAL 3.13 (upstream #2150), and both profiles' tiles equal GDAL 3.13.3's
+exactly. The
 previous runtime gave 18,783 and 41,904: Terrio 0.9.0 keeps upstream's
 grid-invariant warp sampling in the tile writer (maintainer decision,
 2026-11-21), which moves 339 synthetic-profile pixels by one level and changes
@@ -210,7 +242,7 @@ the tilers; arm64 is not a reviewed platform since 0.9.0.
 ## Rebuilding
 
 In the pinned CLB Terrio checkout, use locked Cargo dependencies and
-`node js/build.mjs --target web --out-dir pkg-viewer-e1550ce --no-default-features --features netcdf-hdf5`
+`node js/build.mjs --target web --out-dir pkg-viewer-2e4bfa3 --no-default-features --features netcdf-hdf5`
 (single-threaded, `wasm-release` profile). See Terrio `docs/scientific-wasm-build.md`.
 Retained tools were rustc 1.99.1 and wasm-pack 0.15.0. The lock verifies output bytes; this is not a hermetic compiler
 build claim. Different bytes require a new reviewed artifact identity/digest.

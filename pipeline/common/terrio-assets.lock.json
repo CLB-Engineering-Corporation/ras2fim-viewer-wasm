@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "source_commit": "e1550cef750a7d23a428e4fd9ea6c6bc59d14322",
+  "source_commit": "2e4bfa30f760b11e8a0f8d0cf6d13a4b442c429c",
   "target": "web",
   "features": [
     "netcdf-hdf5"
   ],
   "sha256": {
-    "terrio.js": "086012878523f4b3af967e3ea7fae44b920902a2cd0ef4041d17be0dc02c5b23",
-    "terrio_bg.wasm": "14aefbb3ccaeb5a5d58a767184263a51202ef61095c3a966a63df5e9985fccc7",
-    "terrio.d.ts": "46a2d84375c5cc6de4017f320f91c15521a4fa65c93bb5347b101505abb9b37e",
-    "terrio_bg.wasm.d.ts": "b04b4afac0ffc905c6a5697e6c3eb40105e2bf2199f8dd737e420e652705f5cb",
+    "terrio.js": "a90509483f410563b86ff63731b2e0214da2b2d785759eeabab76875c369e0d6",
+    "terrio_bg.wasm": "adac5411965339a0d7b0f9700009e5ef7b3bdb38c7c8b7b7c77cac3d9a9b1c5f",
+    "terrio.d.ts": "da02301227e1bc00c90b901f2aab886f21869aef9bd713db0ee1f300650bbeaf",
+    "terrio_bg.wasm.d.ts": "778d5222ea32f968c9918b948344f73f98a78ab0ebd69306ceefbf86d4e79674",
     "LICENSE": "ce3200ce9d34ccfbdfaabf4e52f8863df8f2246551495b3b31f28189eb9077b7",
-    "NOTICE": "5aff61cfff379d411b47d60956051576bf1608f7413ece026a9933bd26dd4d0b",
+    "NOTICE": "fe9d0b5d5f52c6a1c702170e5e5e6b4785549ca02de0e18f7e86399668c36a19",
     "LICENSE-THIRD-PARTY.md": "3e7ab4893db1acb2f000b38ac40301104567aa61c5416553c83ce4cce3f170c9",
     "package.json": "5bedb1b24071787ca3a9dbb96c52d2c8ebfb3b7bc3c6c13ef50954e9f3967fd6",
     "snippets/terrio-js-e975812e0bbfe513/inline0.js": "2ec864113c003904a337146ab21aeece428045207eb6fd702bcc9253144ad3d3",
