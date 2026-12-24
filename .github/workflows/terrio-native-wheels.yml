@@ -45,7 +45,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  TERRIO_COMMIT: e1550cef750a7d23a428e4fd9ea6c6bc59d14322
+  TERRIO_COMMIT: 2e4bfa30f760b11e8a0f8d0cf6d13a4b442c429c
 
 jobs:
   wheel:

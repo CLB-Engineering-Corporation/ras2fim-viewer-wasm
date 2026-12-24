@@ -124,7 +124,7 @@ class WheelAcquisitionTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
-        self.wheel = self.root/'src'/'terrio-0.15.0+clbe1550ce.1-cp310-abi3-manylinux_2_17_x86_64.whl'
+        self.wheel = self.root/'src'/'terrio-0.15.0+clb2e4bfa3.1-cp310-abi3-manylinux_2_17_x86_64.whl'
         self.wheel.parent.mkdir()
         self.wheel.write_bytes(b'reviewed wheel')
         native = {'schema_version': 2, 'source_commit': r.COMMIT, 'version': '0.15.0',
@@ -174,7 +174,7 @@ class CommittedLockTests(unittest.TestCase):
     def test_bundle_view_is_the_reviewed_windows_inventory(self):
         hashes = r.lock(Path(__file__).parents[1]/'pipeline/common/terrio-python.lock.json')
         self.assertEqual(hashes['_terrio.pyd'],
-                         '6a616cecf9135e676121ba7fd30ee673889bb32b922b7e671fa0a437ab82e8f7')
+                         '8d3f9c3dd237f89038e21f5cd3ab8a1a6b1da2789d6e625dc614c15e0577ac3b')
         self.assertEqual(len(hashes), 62)  # 61 Python files and the extension
 
     def test_every_reviewed_native_has_exactly_one_released_wheel(self):

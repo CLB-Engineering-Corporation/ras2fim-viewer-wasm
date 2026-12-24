@@ -76,7 +76,7 @@ class RuntimePinTests(unittest.TestCase):
 
     def test_committed_lock_selects_one_entry_per_platform(self):
         lock = load_lock(LOCK)
-        self.assertEqual(lock["source_commit"], "e1550cef750a7d23a428e4fd9ea6c6bc59d14322")
+        self.assertEqual(lock["source_commit"], "2e4bfa30f760b11e8a0f8d0cf6d13a4b442c429c")
         self.assertEqual(platform_key(lock, "win32", "AMD64"), "win_amd64")
         self.assertIn("__init__.py", lock["python_sha256"])
         for key, entry in lock["native"].items():
@@ -93,10 +93,10 @@ class RuntimePinTests(unittest.TestCase):
         view = platform_view(load_lock(LOCK), "win_amd64")
         self.assertEqual(sorted(view), ["platform", "schema_version", "sha256", "source_commit", "version"])
         self.assertEqual(view["schema_version"], 1)
-        # SHA256 of terrio-0.15.0+clbe1550ce.1.dist-info/terrio-source.json in the
-        # reviewed win_amd64 wheel (d061bc97a070...).
+        # SHA256 of terrio-0.15.0+clb2e4bfa3.1.dist-info/terrio-source.json in the
+        # reviewed win_amd64 wheel (88a2cbab2a6a...).
         self.assertEqual(hashlib.sha256(json.dumps(view, sort_keys=True).encode()).hexdigest(),
-                         "b09ff213da333d31dafb61829855bda1a787b1bde545344652588d859e3d9bbb")
+                         "a446c18a4bd31aaa6a8b5886aebcee29d868752d44a6731c4537e7e6be52c708")
 
     def test_import_failure_has_fallback_and_cause(self):
         with patch("pipeline.common.terrio_runtime.importlib.import_module", side_effect=ImportError("ABI")):
